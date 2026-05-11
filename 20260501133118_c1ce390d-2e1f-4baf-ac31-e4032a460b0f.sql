@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.adjust_user_credit(uuid, numeric, text, text) FROM PUBLIC, anon, authenticated;

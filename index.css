@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Cinzel:wght@500;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Midnight + Neon Gold design system. All colors HSL. */
+@layer base {
+  :root {
+    /* Core */
+    --background: 240 47% 5%;
+    --foreground: 45 60% 92%;
+
+    --card: 240 40% 8%;
+    --card-foreground: 45 60% 92%;
+
+    --popover: 240 45% 6%;
+    --popover-foreground: 45 60% 92%;
+
+    /* Gold primary */
+    --primary: 45 75% 54%;
+    --primary-foreground: 240 50% 6%;
+    --primary-glow: 48 100% 62%;
+
+    --secondary: 240 35% 14%;
+    --secondary-foreground: 45 60% 90%;
+
+    --muted: 240 30% 12%;
+    --muted-foreground: 45 15% 65%;
+
+    --accent: 48 95% 58%;
+    --accent-foreground: 240 50% 6%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 45 40% 22%;
+    --input: 240 35% 14%;
+    --ring: 45 80% 55%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(45 75% 54%) 0%, hsl(48 100% 62%) 50%, hsl(40 80% 45%) 100%);
+    --gradient-gold-soft: linear-gradient(135deg, hsl(45 70% 50% / 0.15), hsl(48 95% 58% / 0.05));
+    --gradient-midnight: linear-gradient(180deg, hsl(240 47% 5%) 0%, hsl(245 50% 8%) 100%);
+    --gradient-radial-gold: radial-gradient(circle at 50% 0%, hsl(45 80% 50% / 0.25), transparent 60%);
+
+    /* Shadows + glows */
+    --shadow-gold: 0 10px 40px -10px hsl(45 80% 50% / 0.4);
+    --shadow-gold-lg: 0 20px 60px -15px hsl(45 90% 55% / 0.55);
+    --glow-gold: 0 0 20px hsl(48 100% 62% / 0.5), 0 0 40px hsl(45 80% 55% / 0.25);
+    --glow-gold-sm: 0 0 12px hsl(48 100% 60% / 0.4);
+    --shadow-card: 0 8px 30px -8px hsl(240 60% 2% / 0.7);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --sidebar-background: 240 50% 4%;
+    --sidebar-foreground: 45 50% 85%;
+    --sidebar-primary: 45 75% 54%;
+    --sidebar-primary-foreground: 240 50% 6%;
+    --sidebar-accent: 240 35% 12%;
+    --sidebar-accent-foreground: 45 60% 90%;
+    --sidebar-border: 45 30% 18%;
+    --sidebar-ring: 45 80% 55%;
+  }
+
+  .dark {
+    /* identical — single dark theme */
+    --background: 240 47% 5%;
+    --foreground: 45 60% 92%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { font-family: 'Prompt', system-ui, sans-serif; }
+  body {
+    @apply bg-background text-foreground;
+    background-image: var(--gradient-radial-gold), var(--gradient-midnight);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  h1, h2, h3, .font-display { font-family: 'Cinzel', 'Prompt', serif; letter-spacing: 0.02em; }
+}
+
+@layer utilities {
+  .text-gold { color: hsl(var(--primary)); }
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-gradient-gold { background: var(--gradient-gold); }
+  .bg-gradient-gold-soft { background: var(--gradient-gold-soft); }
+  .border-gold { border-color: hsl(var(--primary) / 0.4); }
+  .glow-gold { box-shadow: var(--glow-gold); }
+  .glow-gold-sm { box-shadow: var(--glow-gold-sm); }
+  .shadow-gold { box-shadow: var(--shadow-gold); }
+  .shadow-gold-lg { box-shadow: var(--shadow-gold-lg); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .transition-smooth { transition: var(--transition-smooth); }
+  .transition-bounce { transition: var(--transition-bounce); }
+
+  .card-luxe {
+    @apply rounded-2xl border border-gold bg-card/60 backdrop-blur-sm;
+    box-shadow: var(--shadow-card), inset 0 1px 0 hsl(45 80% 60% / 0.08);
+  }
+  .card-luxe-hover {
+    @apply card-luxe transition-smooth;
+  }
+  .card-luxe-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-gold-lg);
+    border-color: hsl(var(--primary) / 0.7);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(48 100% 60% / 0.5); }
+  50% { box-shadow: 0 0 0 12px hsl(48 100% 60% / 0); }
+}
+@keyframes float-up {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes box-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-14px) rotate(2deg); }
+}
+@keyframes box-glow {
+  0%, 100% { filter: drop-shadow(0 0 25px hsl(48 100% 60% / 0.5)) drop-shadow(0 0 50px hsl(45 90% 55% / 0.3)); }
+  50% { filter: drop-shadow(0 0 40px hsl(48 100% 65% / 0.85)) drop-shadow(0 0 80px hsl(45 95% 60% / 0.5)); }
+}
+.animate-box-float {
+  animation: box-float 3.5s ease-in-out infinite, box-glow 2.5s ease-in-out infinite;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}

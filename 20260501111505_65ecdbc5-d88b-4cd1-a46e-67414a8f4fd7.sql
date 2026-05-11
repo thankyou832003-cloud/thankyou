@@ -1,0 +1,1 @@
+COMMENT ON TABLE public.gacha_boxes IS 'Gacha mystery boxes managed by admin';

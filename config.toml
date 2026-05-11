@@ -1,0 +1,8 @@
+# ใส่ project_id ของ Supabase project ใหม่ของคุณ
+project_id = ""
+
+[functions.board-admin]
+verify_jwt = false
+
+[functions.admin-status]
+verify_jwt = false

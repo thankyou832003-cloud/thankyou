@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.admin_fulfill_purchase_order(uuid) FROM anon, authenticated, public;
